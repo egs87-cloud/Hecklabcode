@@ -1,0 +1,36 @@
+
+shapiro.test(Combined_GaOX_trials_noglk$`Change in Primary Stem Height (cm)`)
+kruskal_result <- kruskal.test(Combined_GaOX_trials_noglk$`Change in Primary Stem Height (cm)`  ~ Combined_GaOX_trials_noglk$`pMIN3dR Construct`, data = Combined_GaOX_trials_noglk)
+print(kruskal_result)
+
+shapiro.test(trial1_2GaOXcombined$`Change in Primary stem Height cm     (0 to 23 dpi)`)
+shapiro.test(trial1_2GaOXcombined$`Change in Primary stem Height cm (23 to 44  dpi)`)
+shapiro.test(trial1_2GaOXcombined$`change overall`)
+
+anova023 = aov(trial1_2GaOXcombined$`Primary stem Height - cm (0 dpi - 4/10/24)` ~ trial1_2GaOXcombined$Construct, data = trial1_2GaOXcombined)
+summary.aov(anova023)
+
+
+kruskal_res2344 = kruskal.test(trial1_2GaOXcombined$`Change in Primary stem Height cm (23 to 44  dpi)` ~ trial1_2GaOXcombined$Construct, data = trial1_2GaOXcombined)
+print(kruskal_res2344)
+
+kruskal_resoverall = kruskal.test(trial1_2GaOXcombined$`change overall` ~ trial1_2GaOXcombined$Construct, data = trial1_2GaOXcombined)
+print(kruskal_resoverall)
+
+shapiro.test(ACEsymbiont_data$`Length (mm)`)
+shapiro.test(ACEsymbiont_data$`Width(mm)`)
+
+anovalengthtreat = aov(ACEsymbiont_data$`Length (mm)` ~ ACEsymbiont_data$Treatment, data = ACEsymbiont_data)
+summary.aov(anovalengthtreat)
+anovalengthwrap = aov(ACEsymbiont_data$`Length (mm)` ~ ACEsymbiont_data$Wrap, data = ACEsymbiont_data)
+summary.aov(anovalengthwrap)
+kruskwidthtreat = kruskal.test(ACEsymbiont_data$`Width(mm)` ~ ACEsymbiont_data$Treatment, data = ACEsymbiont_data)
+print(kruskwidthtreat)
+kruslwidthwrap = kruskal.test(ACEsymbiont_data$`Width(mm)` ~ ACEsymbiont_data$Wrap, data = ACEsymbiont_data)
+print(kruslwidthwrap)
+
+#only length due to wrap was significant so do tukey on that 
+tukey.test = TukeyHSD(anovalengthwrap)
+tukey.test
+plot(tukey.test)
+
